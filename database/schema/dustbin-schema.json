@@ -1,0 +1,48 @@
+{
+    "dustbinId": {
+        "type": "string",
+        "unique": true
+    },
+    "location": {
+        "lat": {
+            "type": "number"
+        },
+        "lng": {
+            "type": "number"
+        }
+    },
+    "address": {
+        "type": "string"
+    },
+    "sector": {
+        "type": "string"
+    },
+    "area": {
+        "type": "string"
+    },
+    "status": {
+        "type": "string",
+        "enum": [
+            "empty",
+            "normal",
+            "full",
+            "scattered"
+        ]
+    },
+    "fillLevel": {
+        "type": "number",
+        "min": 0,
+        "max": 100
+    },
+    "lastCleaned": {
+        "type": "date"
+    },
+    "createdAt": {
+        "type": "date",
+        "default": "Date.now"
+    },
+    "updatedAt": {
+        "type": "date",
+        "default": "Date.now"
+    }
+}

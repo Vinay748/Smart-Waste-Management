@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Report - Dehradun Waste Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="tracking-page">
+        <h2>🔍 Track Your Report</h2>
+        <div class="tracking-form">
+            <input type="text" id="trackingId" placeholder="Enter Report ID (e.g., RPT123456)">
+            <button onclick="trackReportLive()" class="btn btn-primary">Track</button>
+        </div>
+        
+        <div id="trackingResult" style="display:none; margin-top: 20px;">
+            <div id="reportStatus" class="status-card"></div>
+            <div id="trackingMap" style="height: 400px; margin-top: 20px; border-radius: 12px;"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="../app.js"></script>
+</body>
+
+</html>

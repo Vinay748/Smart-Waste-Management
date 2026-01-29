@@ -1,0 +1,46 @@
+{
+    "reportId": {
+        "type": "string",
+        "unique": true
+    },
+    "image": {
+        "type": "string"
+    },
+    "location": {
+        "lat": {
+            "type": "number"
+        },
+        "lng": {
+            "type": "number"
+        }
+    },
+    "address": {
+        "type": "string"
+    },
+    "aiVerification": {
+        "status": {
+            "type": "string"
+        },
+        "confidence": {
+            "type": "number"
+        }
+    },
+    "verified": {
+        "type": "boolean"
+    },
+    "status": {
+        "type": "string",
+        "enum": [
+            "pending",
+            "assigned",
+            "completed"
+        ]
+    },
+    "assignedDriver": {
+        "type": "string"
+    },
+    "timestamp": {
+        "type": "date",
+        "default": "Date.now"
+    }
+}

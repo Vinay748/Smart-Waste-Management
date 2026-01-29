@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dehradun Smart Waste Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <div class="navbar">
+            <h1>♻️ Dehradun Smart Waste Management</h1>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('public')">🔔 Public Portal</button>
+                <button class="tab-btn" onclick="switchTab('admin')">📊 Admin Dashboard</button>
+                <button class="tab-btn" onclick="switchTab('driver')">🚛 Driver Panel</button>
+            </div>
+        </div>
+
+        <!-- PUBLIC PORTAL -->
+        <div id="public" class="tab-content active">
+            <h2>Report Waste Issue</h2>
+            <div class="options">
+                <button onclick="showPhotoTab()" class="btn btn-primary">📷 Take Photo</button>
+                <button onclick="showGalleryTab()" class="btn btn-primary">🖼️ Upload Photo</button>
+                <button onclick="showTrackTab()" class="btn btn-primary">🔍 Track Report</button>
+            </div>
+
+            <div id="photoForm" style="display:none;">
+                <h3>Capture Photo</h3>
+                <video id="video" width="320" height="240"></video>
+                <button onclick="capturePhoto()" class="btn">Capture</button>
+                <img id="photoPreview" style="display:none; max-width:320px;" />
+            </div>
+
+            <div id="galleryForm" style="display:none;">
+                <h3>Upload Photo</h3>
+                <input type="file" id="galleryInput" accept="image/*">
+                <img id="galleryPreview" style="display:none; max-width:320px;" />
+            </div>
+
+            <div id="mapContainer" style="display:none; height:300px; margin:20px 0;">
+                <div id="map" style="width:100%; height:100%;"></div>
+            </div>
+
+            <div id="locationInfo" style="display:none;">
+                <p>Latitude: <span id="latitude">-</span></p>
+                <p>Longitude: <span id="longitude">-</span></p>
+                <button onclick="submitReport()" class="btn btn-success">Submit Report</button>
+            </div>
+
+            <div id="trackForm" style="display:none;">
+                <h3>Track Report</h3>
+                <input type="text" id="reportId" placeholder="Enter Report ID" />
+                <button onclick="trackReport()" class="btn">Track</button>
+                <div id="trackingMap" style="display:none; height:300px; margin:20px 0;">
+                    <div id="map2" style="width:100%; height:100%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="admin" class="tab-content" style="display:none;">
+            <h2>Admin Dashboard</h2>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Dustbins</h3>
+                    <p id="totalDustbins">16</p>
+                </div>
+                <div class="stat-card alert">
+                    <h3>Alert Dustbins</h3>
+                    <p id="alertDustbins">4</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Vehicles</h3>
+                    <p id="totalVehicles">8</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Reports</h3>
+                    <p id="pendingReports">0</p>
+                </div>
+            </div>
+
+            <div id="dashboardMap" style="height:400px; margin:20px 0; border-radius:12px; overflow:hidden;">
+                <div id="map3" style="width:100%; height:100%;"></div>
+            </div>
+
+            <h3>Recent Reports</h3>
+            <div id="reportsList" class="reports-list"></div>
+        </div>
+
+        <!-- DRIVER PANEL -->
+        <div id="driver" class="tab-content" style="display:none;">
+            <h2>Driver Panel</h2>
+
+            <div class="task-card">
+                <h3>Current Assignment</h3>
+                <div id="taskInfo">
+                    <p>No active task</p>
+                </div>
+            </div>
+
+            <div id="driverMap" style="height:400px; margin:20px 0; border-radius:12px; overflow:hidden;">
+                <div id="map4" style="width:100%; height:100%;"></div>
+            </div>
+
+            <button onclick="markComplete()" class="btn btn-success">Mark Complete</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

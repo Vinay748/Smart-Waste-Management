@@ -1,0 +1,55 @@
+{
+    "vehicleNumber": {
+        "type": "string",
+        "required": true,
+        "unique": true
+    },
+    "driverName": {
+        "type": "string",
+        "required": true
+    },
+    "driverPhone": {
+        "type": "string"
+    },
+    "status": {
+        "type": "string",
+        "enum": [
+            "available",
+            "busy",
+            "assigned",
+            "idle"
+        ]
+    },
+    "currentLocation": {
+        "lat": {
+            "type": "number"
+        },
+        "lng": {
+            "type": "number"
+        }
+    },
+    "currentTask": {
+        "reportId": {
+            "type": "string"
+        },
+        "destination": {
+            "lat": "number",
+            "lng": "number"
+        },
+        "status": {
+            "type": "string"
+        }
+    },
+    "totalTrips": {
+        "type": "number",
+        "default": 0
+    },
+    "completedTrips": {
+        "type": "number",
+        "default": 0
+    },
+    "createdAt": {
+        "type": "date",
+        "default": "Date.now"
+    }
+}
